@@ -1,0 +1,60 @@
+<div class="atelier-container">
+  <h1>Gestion des Ateliers - Hazem El Ayech</h1>
+  
+  <div class="actions-bar">
+    <button class="btn btn-primary" (click)="createAtelier()">
+      ➕ Créer un nouvel atelier
+    </button>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger">
+    {{ error }}
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    Chargement des ateliers...
+  </div>
+
+  <div *ngIf="!loading && ateliers.length === 0" class="empty-state">
+    <p>Aucun atelier trouvé. Créez-en un pour commencer!</p>
+  </div>
+
+  <div *ngIf="!loading && ateliers.length > 0" class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Email Formateur</th>
+          <th>Participants</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let atelier of ateliers">
+          <td>{{ atelier.id }}</td>
+          <td>{{ atelier.nom }}</td>
+          <td>{{ atelier.emailFormateur }}</td>
+          <td>{{ atelier.nbrParticipant }}</td>
+          <td>
+            <span [ngClass]="'status-' + (atelier.statut ? 'active' : 'inactive')">
+              {{ getStatusLabel(atelier.statut) }}
+            </span>
+          </td>
+          <td class="actions">
+            <button class="btn btn-sm btn-info" (click)="viewAtelier(atelier.id)" title="Voir">
+              👁️
+            </button>
+            <button class="btn btn-sm btn-warning" (click)="editAtelier(atelier.id)" title="Modifier">
+              ✏️
+            </button>
+            <button class="btn btn-sm btn-danger" (click)="deleteAtelier(atelier.id)" title="Supprimer">
+              🗑️
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

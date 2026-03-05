@@ -1,0 +1,100 @@
+<div class="form-container">
+  <h1>{{ isEditMode ? 'Modifier l\'atelier' : 'Créer un nouvel atelier' }} - Hazem El Ayech</h1>
+
+  <div *ngIf="error" class="alert alert-danger">
+    {{ error }}
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="atelier-form">
+    <!-- Nom -->
+    <div class="form-group">
+      <label for="nom">
+        Nom de l'atelier
+        <span class="required">*</span>
+      </label>
+      <input
+        type="text"
+        id="nom"
+        class="form-control"
+        formControlName="nom"
+        placeholder="Entrez le nom de l'atelier (minimum 5 caractères)"
+        [class.is-invalid]="nomControl?.invalid && nomControl?.touched"
+      />
+      <div *ngIf="nomControl?.errors && nomControl?.touched" class="error-message">
+        <p *ngIf="nomControl?.errors?.['required']">Le nom est requis</p>
+        <p *ngIf="nomControl?.errors?.['minlength']">Le nom doit contenir minimum 5 caractères</p>
+      </div>
+    </div>
+
+    <!-- Email Formateur -->
+    <div class="form-group">
+      <label for="emailFormateur">
+        Email du formateur
+        <span class="required">*</span>
+      </label>
+      <input
+        type="email"
+        id="emailFormateur"
+        class="form-control"
+        formControlName="emailFormateur"
+        placeholder="exemple@email.com"
+        [class.is-invalid]="emailFormateur?.invalid && emailFormateur?.touched"
+      />
+      <div *ngIf="emailFormateur?.errors && emailFormateur?.touched" class="error-message">
+        <p *ngIf="emailFormateur?.errors?.['required']">L'email est requis</p>
+        <p *ngIf="emailFormateur?.errors?.['email']">L'email n'est pas valide</p>
+      </div>
+    </div>
+
+    <!-- Nombre de Participants -->
+    <div class="form-group">
+      <label for="nbrParticipant">
+        Nombre de participants
+        <span class="required">*</span>
+      </label>
+      <input
+        type="number"
+        id="nbrParticipant"
+        class="form-control"
+        formControlName="nbrParticipant"
+        placeholder="Minimum 16 participants"
+        [class.is-invalid]="nbrParticipant?.invalid && nbrParticipant?.touched"
+      />
+      <div *ngIf="nbrParticipant?.errors && nbrParticipant?.touched" class="error-message">
+        <p *ngIf="nbrParticipant?.errors?.['required']">Le nombre de participants est requis</p>
+        <p *ngIf="nbrParticipant?.errors?.['min']">Le nombre de participants doit être minimum 16</p>
+      </div>
+    </div>
+
+    <!-- Statut -->
+    <div class="form-group checkbox-group">
+      <label for="statut">
+        <input
+          type="checkbox"
+          id="statut"
+          formControlName="statut"
+        />
+        <span>Atelier actif</span>
+      </label>
+    </div>
+
+    <!-- Buttons -->
+    <div class="form-actions">
+      <button 
+        type="submit" 
+        class="btn btn-primary"
+        [disabled]="loading || form.invalid"
+      >
+        {{ loading ? 'En cours...' : submitButtonText }}
+      </button>
+      <button 
+        type="button" 
+        class="btn btn-secondary"
+        (click)="cancel()"
+        [disabled]="loading"
+      >
+        Annuler
+      </button>
+    </div>
+  </form>
+</div>

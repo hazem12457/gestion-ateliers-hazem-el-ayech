@@ -1,0 +1,58 @@
+<div class="detail-container">
+  <div class="detail-header">
+    <h1>Détail de l'atelier</h1>
+    <button class="btn btn-secondary" (click)="goBack()">← Retour</button>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger">
+    {{ error }}
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    Chargement...
+  </div>
+
+  <div *ngIf="!loading && atelier" class="detail-card">
+    <div class="detail-row">
+      <label>ID:</label>
+      <span>{{ atelier.id }}</span>
+    </div>
+
+    <div class="detail-row">
+      <label>Nom:</label>
+      <span>{{ atelier.nom }}</span>
+    </div>
+
+    <div class="detail-row">
+      <label>Email du formateur:</label>
+      <span>
+        <a href="mailto:{{ atelier.emailFormateur }}">{{ atelier.emailFormateur }}</a>
+      </span>
+    </div>
+
+    <div class="detail-row">
+      <label>Nombre de participants:</label>
+      <span>{{ atelier.nbrParticipant }}</span>
+    </div>
+
+    <div class="detail-row">
+      <label>Statut:</label>
+      <span [ngClass]="'status-' + (atelier.statut ? 'active' : 'inactive')">
+        {{ getStatusLabel(atelier.statut) }}
+      </span>
+    </div>
+
+    <div class="detail-actions">
+      <button class="btn btn-primary" (click)="editAtelier()">
+        ✏️ Modifier
+      </button>
+      <button class="btn btn-danger" (click)="deleteAtelier()">
+        🗑️ Supprimer
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !atelier" class="empty-state">
+    <p>Atelier non trouvé</p>
+  </div>
+</div>
